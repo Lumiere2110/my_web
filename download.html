@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download | Lumiere Launcher</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* このページだけで使うデザイン */
+    .dl-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; padding: 20px 0 10px; }
+    .dl-hero h1 { font-size: 2.6rem; line-height: 1.3; }
+    .dl-hero .hero-small { font-family: Consolas, "Courier New", monospace; color: var(--green); margin-bottom: 8px; }
+    .dl-btn {
+      display: inline-flex; flex-direction: column; gap: 2px;
+      padding: 16px 30px; border-radius: 8px; margin-top: 8px;
+      background: var(--green); color: var(--bg); font-weight: bold; font-size: 1.1rem;
+      box-shadow: 0 0 24px rgba(61, 255, 143, 0.35); transition: 0.2s;
+    }
+    .dl-btn small { font-weight: normal; font-size: 0.8rem; opacity: 0.8; }
+    .dl-btn:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 0 34px rgba(61, 255, 143, 0.55); }
+    .dl-meta { color: var(--text-sub); font-size: 0.85rem; margin-top: 12px; }
+    .shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); display: block; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+    .feature .icon { font-size: 1.8rem; }
+    .feature p { color: var(--text-sub); font-size: 0.92rem; margin: 0; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .shots figure { margin: 0; }
+    .shots figcaption { color: var(--text-sub); font-size: 0.85rem; margin-top: 6px; text-align: center; }
+    .steps { counter-reset: step; list-style: none; }
+    .steps li { position: relative; padding: 0 0 18px 48px; }
+    .steps li::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center; border: 1px solid var(--green); color: var(--green); font-weight: bold;
+    }
+    .steps code, .faq code { background: var(--bg-card); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; font-size: 0.88em; }
+    .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .app { background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; }
+    .app .i { font-size: 1.5rem; width: 34px; text-align: center; }
+    .app b { display: block; font-size: 0.95rem; }
+    .app span { color: var(--text-sub); font-size: 0.78rem; }
+    .faq details { background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+    .faq summary { cursor: pointer; font-weight: bold; }
+    .faq details p { margin: 10px 0 0; color: var(--text-sub); }
+    @media (max-width: 800px) {
+      .dl-hero, .features, .shots { grid-template-columns: 1fr; }
+      .apps { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">&lt;YourName /&gt;</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="works.html">Works</a>
+      <a href="download.html" class="active">Download</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ▼ 一番上：ダウンロードボタン ▼ -->
+    <section class="dl-hero">
+      <div>
+        <p class="hero-small">// Windows App</p>
+        <h1>Lumiere <span class="glow">Launcher</span></h1>
+        <p>今まで作ったクイズ・タイピング・ゲーム・ツールを、ゲームランチャーのようにダウンロードして遊べるアプリです。アップデートもボタンひとつ。</p>
+        <!-- ボタンのリンク先は、下のスクリプトが最新版のファイルに自動で書きかえます -->
+        <a id="dlBtn" class="dl-btn" href="https://github.com/Lumiere2110/launcher/releases/latest">
+          ⬇ Windows 版をダウンロード
+          <small id="dlInfo">最新版（GitHub Releases）</small>
+        </a>
+        <p class="dl-meta">Windows 10 / 11（64bit）・無料・アカウント登録なし</p>
+      </div>
+      <img src="images/launcher/home.png" alt="Lumiere Launcher のマイルーム画面" class="shot">
+    </section>
+
+    <!-- ▼ 特長 ▼ -->
+    <section>
+      <h2>できること</h2>
+      <div class="features">
+        <div class="feature"><div class="icon">🔑</div><h3>自分専用の部屋</h3><p>初めて開いたときにパスコードを決めるだけ。アカウントはいりません。部屋のデータはこのPCの中だけに保存されます。</p></div>
+        <div class="feature"><div class="icon">⬇️</div><h3>ダウンロードして遊ぶ</h3><p>好きなアプリを選んでダウンロード。一度入れればオフラインでも遊べます。</p></div>
+        <div class="feature"><div class="icon">⬆️</div><h3>かんたんアップデート</h3><p>起動するたびに最新版をチェック。何が変わったかも見られて、「すべてアップデート」でまとめて更新。</p></div>
+      </div>
+    </section>
+
+    <!-- ▼ スクリーンショット ▼ -->
+    <section>
+      <h2>スクリーンショット</h2>
+      <div class="shots">
+        <figure><img src="images/launcher/room.png" alt="部屋をつくる画面" class="shot"><figcaption>最初にパスコードを決めて部屋をつくる</figcaption></figure>
+        <figure><img src="images/launcher/detail.png" alt="アプリの詳細画面" class="shot"><figcaption>アプリの詳細とアップデート内容</figcaption></figure>
+        <figure><img src="images/launcher/update.png" alt="アップデートのお知らせ" class="shot"><figcaption>更新があるとお知らせ</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ▼ 入っているアプリ（ランチャーの catalog.json から読み込みます） ▼ -->
+    <section>
+      <h2>遊べるアプリ</h2>
+      <p>新しい作品ができたら、ランチャーにも自動で追加されます。</p>
+      <div class="apps" id="apps"><p style="color:var(--text-sub)">読み込み中…</p></div>
+    </section>
+
+    <!-- ▼ インストール方法 ▼ -->
+    <section>
+      <h2>インストール方法</h2>
+      <ol class="steps">
+        <li>上のボタンから <code>LumiereLauncher-Setup-x.y.z.exe</code> をダウンロードします。</li>
+        <li>ダウンロードしたファイルを開きます。「WindowsによってPCが保護されました」と出たら、<b>「詳細情報」→「実行」</b>を押します（個人で作ったアプリで、署名をしていないために出る表示です）。</li>
+        <li>インストール先を選んで「インストール」。デスクトップに Lumiere Launcher のアイコンができます。</li>
+        <li>開いたら部屋の名前とパスコードを決めて、好きなアプリをダウンロードしましょう。</li>
+      </ol>
+    </section>
+
+    <!-- ▼ よくある質問 ▼ -->
+    <section class="faq">
+      <h2>よくある質問</h2>
+      <details><summary>パスコードを忘れたら？</summary><p>入口の画面の「パスコードを忘れた」から部屋を作り直せます。そのときは、ダウンロードしたアプリと保存データ（メモ・スコアなど）がすべて消えます。</p></details>
+      <details><summary>データはどこに保存されますか？</summary><p>このPCの <code>%APPDATA%\Lumiere Launcher</code> の中です。インターネット上には送られません。ほかのPCとは共有されません。</p></details>
+      <details><summary>ブラウザ版の保存データは引き継がれますか？</summary><p>引き継がれません。ランチャーの中のアプリは、ブラウザとは別の場所にデータを保存します。</p></details>
+      <details><summary>ランチャー自体のアップデートは？</summary><p>新しいバージョンが出ると自動でダウンロードされ、画面上部の「更新する（再起動）」を押すと入れかわります。</p></details>
+      <details><summary>アンインストールするには？</summary><p>Windows の「設定」→「アプリ」→「インストールされているアプリ」から Lumiere Launcher をアンインストールします。</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 YourName</p>
+  </footer>
+
+  <script>
+    // 最新版のインストーラーを GitHub から調べて、ボタンのリンクを直接ダウンロードに変える
+    fetch('https://api.github.com/repos/Lumiere2110/launcher/releases/latest')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(rel => {
+        const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+        if (!exe) return;
+        document.getElementById('dlBtn').href = exe.browser_download_url;
+        const mb = (exe.size / 1024 / 1024).toFixed(0);
+        document.getElementById('dlInfo').textContent = `${rel.tag_name}・${mb} MB・${new Date(rel.published_at).toLocaleDateString('ja-JP')}`;
+      })
+      .catch(() => {});
+
+    // ランチャーに並ぶアプリの一覧
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    fetch('https://raw.githubusercontent.com/Lumiere2110/launcher/main/catalog.json')
+      .then(r => r.json())
+      .then(c => {
+        document.getElementById('apps').innerHTML = c.apps.map(a =>
+          `<div class="app"><div class="i">${esc(a.icon)}</div><div><b>${esc(a.name)}</b><span>${esc(a.sub || '')}</span></div></div>`).join('');
+      })
+      .catch(() => { document.getElementById('apps').innerHTML = '<p>一覧を読み込めませんでした。</p>'; });
+  </script>
+</body>
+</html>
