@@ -195,6 +195,11 @@ section {
 }
 .cards-4 .card-body h3 {
   font-size: 1rem;
+  line-height: 1.4;
+}
+.cards-4 .card-body p {
+  font-size: 0.85rem;
+  line-height: 1.6;
 }
 @media (max-width: 860px) {
   .cards-4 { grid-template-columns: repeat(2, 1fr); }
